@@ -1,0 +1,33 @@
+{
+  "nota": "Clasificación sobre esqueletos NTU RGB+D ya extraídos. La extracción desde nubes de puntos es un paso posterior con otro dataset.",
+  "protocol": "Cross-Subject",
+  "models": [
+    {
+      "model": "Random Forest",
+      "accuracy": 0.5814,
+      "f1_macro": 0.5724,
+      "train_time_s": 0.0,
+      "predict_time_s": 0.59,
+      "n_train": 40320,
+      "n_test": 15840
+    },
+    {
+      "model": "SVM (lineal)",
+      "accuracy": 0.4664,
+      "f1_macro": 0.444,
+      "train_time_s": 115.62,
+      "predict_time_s": 0.13,
+      "n_train": 40320,
+      "n_test": 15840
+    },
+    {
+      "model": "KNN (k=5)",
+      "accuracy": 0.4414,
+      "f1_macro": 0.4454,
+      "train_time_s": 2.05,
+      "predict_time_s": 0.52,
+      "n_train": 40320,
+      "n_test": 15840
+    }
+  ]
+}

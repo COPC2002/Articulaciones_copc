@@ -1,0 +1,36 @@
+# setup_ntu.ps1
+# Script para preparar entorno de trabajo de NTU RGB+D
+
+$projectDir = "NTU_Visualization_Project"
+New-Item -Path $projectDir -ItemType Directory -Force
+Set-Location -Path $projectDir
+
+# Crear subdirectorios necesarios
+New-Item -Path "data" -ItemType Directory -Force
+New-Item -Path "scripts" -ItemType Directory -Force
+
+# Crear un archivo de ejemplo (visualizer.py) en la carpeta scripts
+$pythonScript = @"
+import numpy as np
+import matplotlib.pyplot as plt
+
+def visualize_skeleton(skeleton_data):
+    # Función simplificada para visualizar articulaciones
+    fig = plt.figure()
+    ax = fig.add_subplot(111, projection='3d')
+    joints = skeleton_data['joints'] # (Frames, 25, 3)
+    
+    # Dibujar primer frame como ejemplo
+    frame = joints[0]
+    ax.scatter(frame[:,0], frame[:,1], frame[:,2])
+    plt.show()
+
+print("Este es un script base para procesar archivos .skeleton")
+print("Coloca tus archivos .skeleton en la carpeta /data")
+"@
+
+$pythonScript | Out-File -FilePath "scripts/visualizer.py" -Encoding utf8
+
+Write-Host "Entorno creado en $projectDir"
+Write-Host "1. Coloca tu archivo .skeleton en /data"
+Write-Host "2. Usa 'python scripts/visualizer.py' para procesar tus datos."
